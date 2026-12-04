@@ -1,0 +1,38 @@
+/* ===== MECHAKX tutorial ===== */
+#hb{position:fixed;left:16px;bottom:16px;z-index:15;width:42px;height:42px;border-radius:50%;border:1px solid #3b82f666;background:var(--bg2);color:var(--tx);font:700 18px/1 inherit;cursor:pointer;box-shadow:0 6px 24px -8px #000,0 0 0 0 #1d63ff55;transition:transform .15s,box-shadow .2s}
+#hb:hover{transform:scale(1.08);box-shadow:0 6px 24px -8px #000,0 0 18px #1d63ff88}
+body.boot #hb{display:none}
+nav button:nth-child(10){animation-delay:.7s}
+
+#tour{position:fixed;inset:0;z-index:300}
+#tour .tb{position:fixed;background:rgba(2,5,13,.76)}
+#tour .tcatch{position:fixed;background:transparent}
+#tour .tsp{position:fixed;border:2px solid var(--or);border-radius:12px;pointer-events:none;box-shadow:0 0 0 4px #f59e0b33,0 0 26px #f59e0b66;animation:tpulse 1.8s ease-in-out infinite}
+@keyframes tpulse{50%{box-shadow:0 0 0 7px #f59e0b22,0 0 36px #f59e0b88}}
+#tour .tcard{position:fixed;width:min(380px,calc(100vw - 24px));padding:16px 18px 14px;background:var(--bg2);color:var(--tx);border:1px solid var(--bl);border-radius:14px;box-shadow:0 24px 70px -12px #000,0 0 30px -8px var(--bl);animation:in .25s both}
+#tour .tcount{font:600 11px ui-monospace,Consolas,monospace;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
+#tour .tcard h3{margin:4px 0 6px;font-size:18px}
+#tour .tcard p{margin:0 0 12px;color:var(--mu);font-size:14px;line-height:1.5}
+#tour .tdots{display:flex;gap:4px;margin-bottom:12px;flex-wrap:wrap}
+#tour .tdots i{width:14px;height:4px;border-radius:2px;background:var(--ln)}
+#tour .tdots i.dn{background:#2563eb88}#tour .tdots i.on{background:var(--or)}
+#tour .tbtn{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#tour .tbtn .btn{margin:0 0 0 6px;padding:8px 16px}
+#tour .tbtn>.btn{margin:0}
+@media(max-width:480px){#tour .tcard{padding:14px}#tour .tcard h3{font-size:16px}}
+
+/* Tutorial page */
+.hh{margin:26px 0 4px;font-size:18px}
+details.acc{border:1px solid var(--ln);border-radius:10px;margin:10px 0;background:color-mix(in srgb,var(--bg2) 80%,transparent)}
+details.acc summary{cursor:pointer;padding:12px 16px;font-weight:650;list-style:none;display:flex;align-items:center;justify-content:space-between}
+details.acc summary::-webkit-details-marker{display:none}
+details.acc summary:after{content:"+";font-size:20px;color:var(--or);line-height:1}
+details.acc[open] summary:after{content:"–"}
+details.acc summary:focus-visible{outline:2px solid var(--bl);border-radius:10px}
+.accb{padding:0 18px 14px}.accb h4{margin:12px 0 4px;font-size:13px;letter-spacing:.06em;text-transform:uppercase;color:var(--mu)}
+.accb ol,.accb ul,.card ol,.card ul{margin:4px 0;padding-left:22px}.accb li,.card li{margin:3px 0}
+
+@media(max-width:760px){#hb{bottom:12px;left:12px}}
+@media print{#hb,#tour{display:none!important}}
+@media(prefers-reduced-motion:reduce){#tour .tsp,#tour .tcard{animation:none}}
+body.nomo #tour .tsp,body.nomo #tour .tcard{animation:none!important}

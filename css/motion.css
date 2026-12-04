@@ -1,0 +1,67 @@
+/* ===== MECHAKX motion v10 (all effects switch off with Reduce animations, Lite mode or reduced-motion) ===== */
+#hb{left:auto!important;right:16px;bottom:16px}
+#toast{left:50%;right:auto;bottom:24px;opacity:0;transform:translate(-50%,24px) scale(.94);transition:opacity .3s,transform .45s cubic-bezier(.2,1.4,.3,1);box-shadow:0 12px 34px -10px #000}
+#toast.s{opacity:1;transform:translate(-50%,0) scale(1)}
+@keyframes in{from{opacity:0;transform:translateY(16px) scale(.985);filter:blur(6px)}}
+
+/* learn card */
+.learn{margin-bottom:16px;border:1px solid color-mix(in srgb,var(--ac,var(--or)) 45%,var(--ln));border-radius:14px;background:linear-gradient(135deg,color-mix(in srgb,var(--ac,var(--or)) 12%,transparent),transparent 70%),color-mix(in srgb,var(--bg2) 85%,transparent);overflow:hidden}
+.lh{display:flex;align-items:center;gap:12px;width:100%;padding:13px 16px;background:none;border:0;color:var(--tx);font:inherit;cursor:pointer;text-align:left}
+.lh b{flex:1;font-size:15.5px}.lh i{font-style:normal;color:var(--ac,var(--or));transition:transform .4s cubic-bezier(.3,1.5,.5,1)}
+.learn.open .lh i{transform:rotate(180deg)}
+.lq{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;font-weight:800;color:#04101f;background:var(--ac,var(--or))}
+.lbx{display:grid;grid-template-rows:0fr;transition:grid-template-rows .5s cubic-bezier(.2,.8,.2,1)}
+.learn.open .lbx{grid-template-rows:1fr}
+.lbi{overflow:hidden;min-height:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:10px;padding:0 16px}
+.learn.open .lbi{padding-bottom:16px}
+.ls{padding:11px 13px;border-radius:10px;border:1px solid var(--ln);border-left:3px solid var(--ac,var(--or));background:color-mix(in srgb,var(--bg) 60%,transparent);opacity:0;transform:translateY(10px);transition:opacity .4s,transform .5s cubic-bezier(.2,.8,.2,1);transition-delay:0s}
+.learn.open .ls{opacity:1;transform:none;transition-delay:calc(var(--i)*70ms + 120ms)}
+.ls small{display:block;font:700 10.5px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac,var(--or));margin-bottom:3px}
+.ls p{margin:0;font-size:13.5px;line-height:1.55;color:var(--tx)}
+
+/* effects (only when motion is allowed) */
+body:not(.nomo):not(.lite) .card,body:not(.nomo):not(.lite) .bd{position:relative}
+body:not(.nomo):not(.lite) .card:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;transition:opacity .35s;background:radial-gradient(280px circle at var(--mx,50%) var(--my,50%),color-mix(in srgb,var(--ac,#60a5fa) 20%,transparent),transparent 62%)}
+body:not(.nomo):not(.lite) .card:hover:after{opacity:1}
+body:not(.nomo):not(.lite) .card{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,border-color .3s}
+body:not(.nomo):not(.lite) .card:hover{border-color:color-mix(in srgb,var(--ac,#60a5fa) 50%,var(--ln))}
+.rvh{opacity:0;transform:translateY(26px) scale(.97)}
+.rvi{opacity:1;transform:none;transition:opacity .6s cubic-bezier(.2,.8,.2,1),transform .7s cubic-bezier(.2,.8,.2,1);transition-delay:var(--d,0s)}
+
+nav button span{display:inline-block!important;max-width:0;opacity:0;margin-left:0;overflow:hidden;white-space:nowrap;vertical-align:middle;transition:max-width .45s cubic-bezier(.2,.8,.2,1),opacity .3s,margin .35s}
+nav button{gap:0!important;transition:background .3s,box-shadow .3s,padding .35s,color .2s}
+nav button.on span{max-width:200px;opacity:1;margin-left:10px;animation:none!important}
+nav button:active svg{transform:scale(.8)}
+
+.rp{position:absolute;border-radius:50%;background:#fff;opacity:.5;transform:scale(0);pointer-events:none;animation:rpl .6s ease-out forwards}
+@keyframes rpl{to{transform:scale(1);opacity:0}}
+.pf{position:fixed;z-index:400;width:8px;height:8px;border-radius:2px;pointer-events:none}
+#sp{position:fixed;top:0;left:0;height:3px;width:0;z-index:60;background:linear-gradient(90deg,var(--ac,#1d63ff),var(--or));box-shadow:0 0 10px var(--ac,#1d63ff);transition:width .12s}
+
+.dial line{transform-origin:60px 60px;animation:ndl 7s ease-in-out infinite}
+@keyframes ndl{0%{transform:rotate(-70deg)}30%{transform:rotate(28deg)}45%{transform:rotate(14deg)}70%{transform:rotate(36deg)}100%{transform:rotate(-70deg)}}
+.dial circle[stroke-dasharray="170 400"]{animation:arc 7s ease-in-out infinite}
+@keyframes arc{0%{stroke-dasharray:10 400}30%{stroke-dasharray:190 400}45%{stroke-dasharray:160 400}70%{stroke-dasharray:200 400}100%{stroke-dasharray:10 400}}
+.mods .mod{animation:rise .7s both}.mods .mod:nth-child(2){animation-delay:.08s}.mods .mod:nth-child(3){animation-delay:.16s}.mods .mod:nth-child(4){animation-delay:.24s}.mods .mod:nth-child(5){animation-delay:.32s}.mods .mod:nth-child(6){animation-delay:.4s}.mods .mod:nth-child(7){animation-delay:.48s}
+.mod .mi{transition:transform .5s cubic-bezier(.3,1.6,.5,1)}.mod:hover .mi{transform:rotate(-8deg) scale(1.15)}
+
+/* instrument smoothing */
+#lv,#lq,#gr{transition:y .5s ease,height .5s ease}
+#th{transition:y .12s linear,height .12s linear}
+#cn{transition:transform .12s linear}
+body.nomo #lv,body.nomo #lq,body.nomo #gr,body.nomo #th,body.nomo .ls,body.nomo .lbx{transition:none!important}
+body.nomo .rvh,body.lite .rvh{opacity:1;transform:none}
+body.nomo #sp,body.lite #sp{display:none}
+@media(prefers-reduced-motion:reduce){.rvh{opacity:1;transform:none}.dial line,.dial circle{animation:none}}
+@media print{#sp,.pf{display:none!important}.learn{display:none}}
+
+/* 3D view */
+.gl3{position:relative;border-radius:12px;overflow:hidden;border:1px solid var(--ln);background:radial-gradient(70% 70% at 50% 40%,color-mix(in srgb,var(--ac,#1d63ff) 18%,transparent),transparent 75%),var(--bg)}
+.gl3 canvas{display:block;width:100%;height:clamp(260px,46vh,420px);border:0;border-radius:0;background:none;touch-action:none;cursor:grab}
+.gl3 canvas:active{cursor:grabbing}
+.g3t{position:absolute;top:8px;left:10px;right:10px;display:flex;align-items:center;gap:6px;pointer-events:none}
+.g3t b{font:700 10.5px ui-monospace,Consolas,monospace;letter-spacing:.14em;text-transform:uppercase;color:var(--ac,var(--or));margin-right:auto}
+.g3t .btn{pointer-events:auto;margin:0;padding:4px 12px;font-size:12px}
+.g3h{margin:0;padding:0 12px 8px;font-size:12px;color:var(--mu);text-align:center}
+.gl3.flat canvas,.gl3.flat .g3h{display:none}
+.gl3.flat{border:0;background:none}.gl3.flat .g3t{position:static;margin-bottom:6px}
